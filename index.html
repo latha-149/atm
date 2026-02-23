@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ATM System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="atm-container">
+
+    <!-- Header -->
+    <div class="header">
+        <h2 id="title">ATM Machine</h2>
+
+        <select id="language" onchange="changeLanguage()">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </div>
+
+    <!-- Top Menu -->
+    <div class="menu-bar">
+        <button onclick="showSection('create')">Create Account</button>
+        <button onclick="showSection('login')">Login</button>
+        <button onclick="showSection('deposit')">Deposit</button>
+        <button onclick="showSection('withdraw')">Withdraw</button>
+        <button onclick="showBalance()">Balance</button>
+        <button onclick="showHistory()">History</button>
+        <button onclick="togglePin()">Show PIN</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Sections -->
+
+    <div id="create" class="section">
+        <h3>Create Account</h3>
+        <input id="newAcc" placeholder="Account Number">
+        <input id="newPin" type="password" placeholder="Create PIN">
+        <input id="initialBalance" type="number" placeholder="Initial Balance">
+        <button onclick="createAccount()">Create</button>
+        <p id="createMsg"></p>
+    </div>
+
+    <div id="login" class="section">
+        <h3>Login</h3>
+        <input id="account" placeholder="Account Number">
+        <input id="pin" type="password" placeholder="PIN">
+        <button onclick="login()">Login</button>
+        <p id="loginMsg"></p>
+    </div>
+
+    <div id="deposit" class="section">
+        <h3>Deposit</h3>
+        <input id="depositAmount" type="number" placeholder="Amount">
+        <button onclick="deposit()">Deposit</button>
+    </div>
+
+    <div id="withdraw" class="section">
+        <h3>Withdraw</h3>
+        <input id="withdrawAmount" type="number" placeholder="Amount">
+        <button onclick="withdraw()">Withdraw</button>
+    </div>
+
+    <pre id="result"></pre>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
